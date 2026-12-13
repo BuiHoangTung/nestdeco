@@ -1,0 +1,141 @@
+#server:
+#  port: 8081 #Default value is 8080
+#  tomcat:
+#    threads:
+#      max: 200 #Default value
+
+spring:
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE}
+
+  config:
+    import: optional:configserver:http://localhost:8888
+
+  application:
+    name: nestdeco-monolith
+
+#  #Auto Configuration
+#  autoconfigure:
+#    exclude:
+#      - org.axonframework.springboot.autoconfig.JpaAutoConfiguration
+#      - org.axonframework.springboot.autoconfig.JpaEventStoreAutoConfiguration
+#
+#
+#  #Api Versioning
+##  mvc:
+##    apiversion:
+##      use:
+##        path-segment: 1
+##      supported:
+##        - 1
+##        - 2
+##      default: 1
+#
+#  #DataSource
+#  datasource:
+#    hikari:
+#      maximum-pool-size: 20
+#      minimum-idle: 5
+#
+#    url: jdbc:mysql://localhost:3308/nestdeco
+#    username: root
+#    password: ${SPRING_DATASOURCE_PASSWORD}
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#
+#  #JPA
+#  jpa:
+#    show-sql: true
+#    hibernate:
+#      ddl-auto: validate
+#    properties:
+#      hibernate:
+#        format_sql: true
+#    open-in-view: false
+#
+#  #Flyway
+#  flyway:
+#    enabled: true
+#    locations:
+#      - classpath:db/migration/user
+#    validate-on-migrate: true
+#    table: flyway_schema_history
+#    out-of-order: false
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+##Springdoc
+#springdoc:
+#  swagger-ui:
+#    groups-order: asc
+##    urls-primary-name:
+#
+#
+#
+##Custom OpenAPI
+#open-api:
+#  info:
+#    title: NestDeco API
+#    version: v1.0.0
+#    description: REST API for NestDeco project
+#  servers:
+#    url: "http://localhost:8080"
+#    description: Local
+#
+#
+#
+#
+#
+#
+##Axon Framework
+#axon:
+#  axonserver:
+#    enabled: false
+#
+#  serializer:
+#    messages: jackson
+#    events: jackson
+#    general: jackson
+#
+#
+#
+##Config Eureka Client:
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+#
+#
+#
+#
+##Logging config:
+#logging:
+#  level:
+##    org.springframework.security: TRACE
+#    org.springframework.transaction.interceptor: TRACE
+#    org.springframework.orm.jpa.JpaTransactionManager: DEBUG
+#
+#
+#
+#
+## https://docs.spring.io/spring-boot/reference/actuator/tracing.html
+##management:
+##  tracing:
+##    sampling:
+##      probability: 1.0

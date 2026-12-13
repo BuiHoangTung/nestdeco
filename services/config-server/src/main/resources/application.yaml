@@ -1,0 +1,27 @@
+server:
+  port: 8888
+
+spring:
+#  profiles:
+#    active: dev
+
+  application:
+    name: config-server
+
+  cloud:
+    config:
+
+      server:
+        git:
+          uri: git@github.com:BuiHoangTung/nestdeco-config-repo.git
+          default-label: main
+          ignoreLocalSshSettings: false
+          host-key: ${CONFIG_SERVER_GIT_HOST_KEY}
+          host-key-algorithm: ssh-rsa
+          passphrase: ${CONFIG_SERVER_GIT_PASSPHRASE}
+#          private-key: ${CONFIG_SERVER_GIT_PRIVATE_KEY}
+          clone-on-start: true
+
+          # Search paths within the repository
+          search-paths:
+            - '{application}'
