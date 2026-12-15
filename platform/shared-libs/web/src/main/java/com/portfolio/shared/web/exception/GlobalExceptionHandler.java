@@ -1,8 +1,7 @@
-package com.portfolio.nestdecocore.presentation.web.exception;
+package com.portfolio.shared.web.exception;
 
-import com.portfolio.nestdecocore.presentation.web.dto.BaseApiResponse;
-import com.portfolio.nestdecocore.presentation.web.dto.ErrorApiResponse;
-import io.micrometer.core.instrument.MeterRegistry;
+import com.portfolio.shared.web.dto.BaseResponse;
+import com.portfolio.shared.web.dto.ErrorResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.accept.InvalidApiVersionException;
@@ -15,16 +14,15 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 @Slf4j
 public class GlobalExceptionHandler {
     private final TraceIdProvider traceIdProvider;
-    private final MeterRegistry meterRegistry;
+//    private final MeterRegistry meterRegistry;
 
-    public GlobalExceptionHandler(MeterRegistry meterRegistry,
-                                  TraceIdProvider traceIdProvider) {
-        this.meterRegistry = meterRegistry;
+    public GlobalExceptionHandler(TraceIdProvider traceIdProvider) {
+//        this.meterRegistry = meterRegistry;
         this.traceIdProvider = traceIdProvider;
     }
 
     @ExceptionHandler(InvalidApiVersionException.class)
-    public ResponseEntity<BaseApiResponse> handleInvalidApiVersionException(InvalidApiVersionException ex, WebRequest request) {
+    public ResponseEntity<BaseResponse> handleInvalidApiVersionException(InvalidApiVersionException ex, WebRequest request) {
         String traceId = this.traceIdProvider.getTraceId();
 
         log.info("Invalid api version [{}]: {}", traceId, ex.getMessage(), ex);
@@ -33,7 +31,7 @@ public class GlobalExceptionHandler {
 
         //        this.incrementErrorCounter(errorCode.name(), errorCode.getHttpStatus().value());
 
-        BaseApiResponse response = ErrorApiResponse.of(
+        BaseResponse response = ErrorResponse.of(
                 errorCode.name(),
                 errorCode.getDefaultMessage(),
                 null,
@@ -45,7 +43,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
-    public ResponseEntity<BaseApiResponse> handleNoResourceFoundException(NoResourceFoundException ex, WebRequest request) {
+    public ResponseEntity<BaseResponse> handleNoResourceFoundException(NoResourceFoundException ex, WebRequest request) {
         String traceId = this.traceIdProvider.getTraceId();
 
         log.info("Resource not found [{}]: {}", traceId, ex.getMessage(), ex);
@@ -54,7 +52,7 @@ public class GlobalExceptionHandler {
 
 //        this.incrementErrorCounter(errorCode.name(), errorCode.getHttpStatus().value());
 
-        BaseApiResponse response = ErrorApiResponse.of(
+        BaseResponse response = ErrorResponse.of(
                 errorCode.name(),
                 errorCode.getDefaultMessage(),
                 null,
@@ -66,7 +64,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<BaseApiResponse> handleUncaughtException(Exception ex, WebRequest request) {
+    public ResponseEntity<BaseResponse> handleUncaughtException(Exception ex, WebRequest request) {
         String traceId = this.traceIdProvider.getTraceId();
 
         log.error("Unhandled exception [{}]: {}", traceId, ex.getMessage(), ex);
@@ -75,7 +73,7 @@ public class GlobalExceptionHandler {
 
 //        this.incrementErrorCounter(errorCode.name(), errorCode.getHttpStatus().value());
 
-        BaseApiResponse response = ErrorApiResponse.of(
+        BaseResponse response = ErrorResponse.of(
                 errorCode.name(),
                 errorCode.getDefaultMessage(),
                 null,
@@ -90,10 +88,10 @@ public class GlobalExceptionHandler {
         return request.getDescription(false).replace("uri=", "");
     }
 
-    private void incrementErrorCounter(String errorCode, int statusCode) {
-        meterRegistry.counter("api_errors_total",
-                "error_code", errorCode,
-                "status_code", String.valueOf(statusCode)
-        ).increment();
-    }
+//    private void incrementErrorCounter(String errorCode, int statusCode) {
+//        meterRegistry.counter("api_errors_total",
+//                "error_code", errorCode,
+//                "status_code", String.valueOf(statusCode)
+//        ).increment();
+//    }
 }

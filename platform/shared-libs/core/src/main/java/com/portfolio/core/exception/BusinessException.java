@@ -1,6 +1,5 @@
 package com.portfolio.core.exception;
 
-import java.util.Objects;
 
 public abstract class BusinessException extends RuntimeException{
     private final BusinessErrorCode businessErrorCode;

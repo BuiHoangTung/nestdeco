@@ -5,5 +5,6 @@ public enum ErrorType {
     NOT_FOUND,
     CONFLICT,
     FORBIDDEN,
+    UNAUTHORIZED,
     FAILURE
 }

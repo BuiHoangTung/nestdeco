@@ -12,7 +12,7 @@
 	<!-- List all child modules here -->
     <modules>
 		<module>nestdeco-launcher</module>
-		<module>nestdeco-core</module>
+<!--		<module>nestdeco-core</module>-->
 		<module>nestdeco-iam</module>
 		<module>nestdeco-user</module>
 	</modules>

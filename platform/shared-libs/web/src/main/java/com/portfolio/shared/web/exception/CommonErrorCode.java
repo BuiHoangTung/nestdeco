@@ -1,10 +1,10 @@
-package com.portfolio.nestdecocore.presentation.web.exception;
+package com.portfolio.shared.web.exception;
 
 import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
 @Getter
-public enum CommonErrorCode {
+public enum CommonErrorCode  {
     UNCAUGHT_EXCEPTION("An unexpected error occurred. Please try again later.", HttpStatus.INTERNAL_SERVER_ERROR),
     RESOURCE_NOT_FOUND("Requested resource does not exist.", HttpStatus.NOT_FOUND),
     INVALID_API_VERSION("Invalid API version.", HttpStatus.BAD_REQUEST)
