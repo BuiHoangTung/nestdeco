@@ -37,6 +37,8 @@
 		<micrometer.version>1.18.0</micrometer.version>
 
 		<spring-cloud.version>2026.0.0</spring-cloud.version>
+
+		<shared-libs.version>1.0.0-SNAPSHOT</shared-libs.version>
 	</properties>
 
 	<!-- dependencyManagement controls versions without forcing inclusion -->
@@ -96,6 +98,14 @@
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-dependencies</artifactId>
 				<version>${spring-cloud.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>com.portfolio.shared</groupId>
+				<artifactId>shared-libs-bom</artifactId>
+				<version>${shared-libs.version}</version>
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>

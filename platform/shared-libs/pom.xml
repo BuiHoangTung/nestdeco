@@ -5,11 +5,11 @@
 
 	<groupId>com.portfolio.shared</groupId>
 	<artifactId>shared-libs</artifactId>
-	<version>${revision}</version>
+	<version>1.0.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
 	<properties>
-		<revision>1.0.0-SNAPSHOT</revision>
+<!--		<revision>1.0.0-SNAPSHOT</revision>-->
 
 		<java.version>25</java.version>
 		<spring-boot.version>4.2.0</spring-boot.version>
@@ -22,6 +22,8 @@
 	</properties>
 
 	<modules>
+		<module>shared-libs-bom</module>
+
 		<module>core</module>
 		<module>web</module>
 	</modules>
@@ -70,25 +72,6 @@
 						</path>
 					</annotationProcessorPaths>
 				</configuration>
-			</plugin>
-
-
-			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>flatten-maven-plugin</artifactId>
-				<version>1.10.1</version>
-				<configuration>
-				</configuration>
-				<executions>
-					<!-- enable flattening -->
-					<execution>
-						<id>flatten</id>
-						<phase>process-resources</phase>
-						<goals>
-							<goal>flatten</goal>
-						</goals>
-					</execution>
-				</executions>
 			</plugin>
 		</plugins>
 	</build>
