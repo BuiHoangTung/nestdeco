@@ -69,5 +69,16 @@
 <!--            <artifactId>spring-boot-starter-flyway-test</artifactId>-->
 <!--            <scope>test</scope>-->
 <!--        </dependency>-->
+
+        <dependency>
+            <groupId>com.portfolio.shared</groupId>
+            <artifactId>web</artifactId>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.fasterxml.uuid/java-uuid-generator -->
+        <dependency>
+            <groupId>com.fasterxml.uuid</groupId>
+            <artifactId>java-uuid-generator</artifactId>
+        </dependency>
     </dependencies>
 </project>
