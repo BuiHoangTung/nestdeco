@@ -22,11 +22,6 @@
 <!--            <version>${project.version}</version>-->
 <!--        </dependency>-->
 
-<!--        <dependency>-->
-<!--            <groupId>com.portfolio.shared</groupId>-->
-<!--            <artifactId>web</artifactId>-->
-<!--        </dependency>-->
-
         <dependency>
             <groupId>com.portfolio</groupId>
             <artifactId>nestdeco-iam</artifactId>

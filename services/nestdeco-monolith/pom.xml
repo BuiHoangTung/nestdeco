@@ -41,6 +41,8 @@
 		<shared-libs.version>1.0.0-SNAPSHOT</shared-libs.version>
 
 		<java-uuid-generator.version>5.2.0</java-uuid-generator.version>
+
+		<h2.version>2.5.252</h2.version>
 	</properties>
 
 	<!-- dependencyManagement controls versions without forcing inclusion -->
@@ -117,6 +119,15 @@
 				<groupId>com.fasterxml.uuid</groupId>
 				<artifactId>java-uuid-generator</artifactId>
 				<version>${java-uuid-generator.version}</version>
+			</dependency>
+
+
+			<!-- Source: https://mvnrepository.com/artifact/com.h2database/h2 -->
+			<dependency>
+				<groupId>com.h2database</groupId>
+				<artifactId>h2</artifactId>
+				<version>${h2.version}</version>
+				<scope>test</scope>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>

@@ -1,4 +1,4 @@
-package com.portfolio.core.dddabstraction.application;
+package com.portfolio.shared.core.dddabstraction.application;
 
 import org.springframework.stereotype.Component;
 
@@ -8,4 +8,4 @@ import java.lang.annotation.*;
 @Component
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface DomainEventHandler {}
+public @interface UseCase {}

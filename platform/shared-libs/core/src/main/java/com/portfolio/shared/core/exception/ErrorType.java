@@ -1,4 +1,4 @@
-package com.portfolio.core.exception;
+package com.portfolio.shared.core.exception;
 
 public enum ErrorType {
     VALIDATION,

@@ -1,21 +1,19 @@
 package com.portfolio.nestdecouser.domain.model.user;
 
-import com.portfolio.core.dddabstraction.domain.AggregateRoot;
-
-import java.util.Date;
+import com.portfolio.shared.core.dddabstraction.domain.AggregateRoot;
 
 public class User extends AggregateRoot<UserId> {
-    private UserId userId;
-    private String name;
+    private UserName name;
+    private PhoneNumber phoneNumber;
     private Gender gender;
-    private Date dob;
-    private String avatar;
+    private DateOfBirth dob;
+    private String avatarKey;
 
     private User(UserId userId) {
         super(userId);
     }
 
-    public User createUser() {
-        return new User(new UserId());
+    public static User create(UserId userId) {
+        return new User(userId);
     }
 }

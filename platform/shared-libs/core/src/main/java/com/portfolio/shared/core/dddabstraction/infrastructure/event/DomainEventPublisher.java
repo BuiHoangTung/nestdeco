@@ -1,6 +1,6 @@
-package com.portfolio.core.dddabstraction.infrastructure.event;
+package com.portfolio.shared.core.dddabstraction.infrastructure.event;
 
-import com.portfolio.core.dddabstraction.domain.DomainEvent;
+import com.portfolio.shared.core.dddabstraction.domain.DomainEvent;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 

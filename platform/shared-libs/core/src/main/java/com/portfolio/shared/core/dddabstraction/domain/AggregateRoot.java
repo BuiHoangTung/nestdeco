@@ -1,4 +1,4 @@
-package com.portfolio.core.dddabstraction.domain;
+package com.portfolio.shared.core.dddabstraction.domain;
 
 import java.util.ArrayList;
 import java.util.List;

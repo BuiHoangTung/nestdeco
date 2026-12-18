@@ -1,16 +1,17 @@
-package com.portfolio.core.exception;
+package com.portfolio.shared.core.exception;
 
 
 public abstract class BusinessException extends RuntimeException{
     private final BusinessErrorCode businessErrorCode;
 
-    protected BusinessException(BusinessErrorCode businessErrorCode, String message) {
-        super(message);
+    protected BusinessException(BusinessErrorCode businessErrorCode) {
+        super(businessErrorCode.getDefaultMessage());
         this.businessErrorCode = businessErrorCode;
     }
 
-    protected BusinessException(BusinessErrorCode businessErrorCode) {
-        this(businessErrorCode, businessErrorCode.getDefaultMessage());
+    protected BusinessException(BusinessErrorCode businessErrorCode, String message) {
+        super(message);
+        this.businessErrorCode = businessErrorCode;
     }
 
     protected BusinessException(BusinessErrorCode businessErrorCode,
@@ -18,10 +19,6 @@ public abstract class BusinessException extends RuntimeException{
                              Throwable cause) {
         super(message, cause);
         this.businessErrorCode = businessErrorCode;
-    }
-
-    protected BusinessException(BusinessErrorCode businessErrorCode, Throwable cause) {
-        this(businessErrorCode, businessErrorCode.getDefaultMessage(), cause);
     }
 
     public BusinessErrorCode getBusinessErrorCode() {

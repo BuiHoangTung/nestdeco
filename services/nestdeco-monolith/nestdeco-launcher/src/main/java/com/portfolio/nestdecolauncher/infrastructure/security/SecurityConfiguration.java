@@ -20,7 +20,8 @@ public class SecurityConfiguration {
                     request.requestMatchers("/swagger-ui/**").permitAll();
                     request.requestMatchers("/v3/api-docs*/**").permitAll();
 
-                    request.requestMatchers("/api/*/hello/**").permitAll();
+                    // nestdeco-user
+                    request.requestMatchers("/api/*/users/**").permitAll();
 
                     request.anyRequest().authenticated();
                 })
