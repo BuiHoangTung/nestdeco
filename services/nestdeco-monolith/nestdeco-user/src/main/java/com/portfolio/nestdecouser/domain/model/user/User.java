@@ -13,7 +13,18 @@ public class User extends AggregateRoot<UserId> {
         super(userId);
     }
 
-    public static User create(UserId userId) {
-        return new User(userId);
+    public static User create(UserId userId, UserName name, PhoneNumber phoneNumber) {
+        User user = new User(userId);
+
+        user.name = name;
+        user.phoneNumber = phoneNumber;
+
+        return user;
     }
+
+    public UserName getName() {return name;}
+    public PhoneNumber getPhoneNumber() {return phoneNumber;}
+    public Gender getGender() {return gender;}
+    public DateOfBirth getDob() {return dob;}
+    public String getAvatarKey() {return avatarKey;}
 }
