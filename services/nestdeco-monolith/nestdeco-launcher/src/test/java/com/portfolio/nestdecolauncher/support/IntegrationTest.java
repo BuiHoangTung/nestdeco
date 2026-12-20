@@ -1,6 +1,8 @@
 package com.portfolio.nestdecolauncher.support;
 
+import org.hibernate.boot.internal.Extends;
 import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
@@ -13,10 +15,10 @@ import java.lang.annotation.Target;
 
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@SpringBootTest
-//@SpringBootTest(properties = "spring.cloud.config.enabled=false")
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 //@ActiveProfiles("test")
 @TestPropertySource("/application-test.properties")
 @Tag("integration")
 @Import(MySQLTestContainerConfig.class)
+@ExtendWith(DataCleanerExtension.class)
 public @interface IntegrationTest {}
