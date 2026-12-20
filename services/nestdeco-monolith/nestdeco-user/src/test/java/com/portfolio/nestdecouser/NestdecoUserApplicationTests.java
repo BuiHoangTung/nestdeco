@@ -5,8 +5,8 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
 
 @SpringBootTest
-@ActiveProfiles("test")
-@AutoConfigureMockMvc
+//@ActiveProfiles("test")
+//@AutoConfigureMockMvc
 class NestdecoUserApplicationTests {
 
 }
