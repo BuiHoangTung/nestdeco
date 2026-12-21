@@ -9,20 +9,15 @@ import java.time.ZoneId;
 import java.util.Objects;
 
 public record DateOfBirth(LocalDate value) {
+    private static final ZoneId ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
+
     public DateOfBirth {
         if(value == null) {
             throw new UserDomainException(UserErrorCode.USER_DOB_VALUE_REQUIRED);
         }
-    }
 
-    public static DateOfBirth of(LocalDate value, Clock clock) {
-        Objects.requireNonNull(clock, "Clock must not be null.");
-
-        DateOfBirth dob = new DateOfBirth(value);
-
-        if(dob.value().isAfter(LocalDate.now(clock))) {
+        if(value.isAfter(LocalDate.now(ZONE))) {
             throw new UserDomainException(UserErrorCode.USER_DOB_VALUE_IN_FUTURE);
         }
-        return dob;
     }
 }

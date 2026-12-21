@@ -174,12 +174,21 @@
 						</excludes>
 					</configuration>
 				</plugin>
+
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-surefire-plugin</artifactId>
+					<version>3.6.1</version>
+
+					<configuration>
+						<includes>
+							<include>**/*Test.java</include>
+							<include>**/*IT.java</include>
+						</includes>
+					</configuration>
+				</plugin>
 			</plugins>
 		</pluginManagement>
-
-		<plugins>
-
-		</plugins>
 	</build>
 
 	<profiles>

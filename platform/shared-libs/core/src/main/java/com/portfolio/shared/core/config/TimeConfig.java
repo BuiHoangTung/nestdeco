@@ -11,12 +11,6 @@ import java.time.Clock;
 @Configuration
 @EnableConfigurationProperties({TimeProperties.class})
 public class TimeConfig {
-    private final TimeProperties timeProperties;
-
-    public TimeConfig(TimeProperties timeProperties) {
-        this.timeProperties = timeProperties;
-    }
-
     @Bean
     Clock clock(TimeProperties timeProperties) {
         return Clock.system(timeProperties.timeZone());
