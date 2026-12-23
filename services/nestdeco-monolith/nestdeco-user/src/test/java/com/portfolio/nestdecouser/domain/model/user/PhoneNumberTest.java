@@ -1,7 +1,6 @@
-package com.portfolio.nestdecouser.domain;
+package com.portfolio.nestdecouser.domain.model.user;
 
 import com.portfolio.nestdecouser.domain.exception.UserDomainException;
-import com.portfolio.nestdecouser.domain.model.user.PhoneNumber;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;

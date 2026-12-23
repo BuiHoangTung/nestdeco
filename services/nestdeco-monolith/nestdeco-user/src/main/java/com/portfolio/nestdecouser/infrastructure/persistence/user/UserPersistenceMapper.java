@@ -4,7 +4,9 @@ import com.portfolio.nestdecouser.domain.model.user.*;
 import org.mapstruct.Mapper;
 
 import java.time.LocalDate;
+import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Function;
 
 @Mapper(componentModel = "spring")
 public interface UserPersistenceMapper {
@@ -32,5 +34,22 @@ public interface UserPersistenceMapper {
         return dob != null
                 ? dob.value()
                 : null;
+    }
+
+    default User toDomain(UserEntity e) {
+        if(e == null) return null;
+
+        return User.reconstitute(
+                new UserId(e.getId()),
+                wrap(e.getName(), UserName::new),
+                wrap(e.getPhoneNumber(), PhoneNumber::new),
+                e.getGender(),
+                wrap(e.getDob(), DateOfBirth::new),
+                e.getAvatarKey()
+        );
+    }
+
+    private static <T, R>R wrap(T value, Function<T, R> constructor) {
+        return value == null ? null : constructor.apply(value);
     }
 }

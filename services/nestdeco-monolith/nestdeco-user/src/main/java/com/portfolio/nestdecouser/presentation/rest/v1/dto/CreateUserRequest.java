@@ -11,9 +11,9 @@ public record CreateUserRequest(
         @Size(max = 100, message = "{user.validation.name.length}")
         String name,
 
-        @NotNull(message = "Phone number is mandatory.")
-        @NotBlank(message = "Phone number is mandatory.")
+        @NotNull(message = "{user.validation.phoneNumber.required}")
+        @NotBlank(message = "{user.validation.phoneNumber.required}")
         @Pattern(regexp = "^(?:\\+84|84|0)[35789][0-9]{8}$",
-                message = "The phone number format is invalid.")
+                message = "{user.validation.phoneNumber.format}")
         String phoneNumber
 ) {}

@@ -1,5 +1,6 @@
-package com.portfolio.nestdecouser.application.user.command;
+package com.portfolio.nestdecouser.application.user.command.handler;
 
+import com.portfolio.nestdecouser.application.user.command.CreateUserCommand;
 import com.portfolio.nestdecouser.domain.model.user.*;
 import com.portfolio.shared.core.dddabstraction.application.UseCase;
 import lombok.AllArgsConstructor;

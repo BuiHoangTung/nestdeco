@@ -14,6 +14,8 @@ public enum UserErrorCode implements BusinessErrorCode {
 
     USER_DOB_VALUE_REQUIRED("Value of date of birth is required.", ErrorType.VALIDATION),
     USER_DOB_VALUE_IN_FUTURE("Date of birth must not be in the future.", ErrorType.VALIDATION),
+
+    USER_AVATAR_KEY_VALUE_REQUIRED("Value of avatar key is required.", ErrorType.VALIDATION)
     ;
 
     UserErrorCode(String defaultMessage, ErrorType errorType) {

@@ -5,6 +5,9 @@ import com.portfolio.nestdecouser.domain.model.user.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+import java.util.UUID;
+
 @Repository
 @AllArgsConstructor
 class UserRepositoryImpl implements UserRepository {
@@ -17,5 +20,11 @@ class UserRepositoryImpl implements UserRepository {
                 .userPersistenceMapper.toEntity(user);
 
         this.userJpaRepository.save(userEntity);
+    }
+
+    @Override
+    public Optional<User> findById(UUID id) {
+        return this.userJpaRepository.findById(id)
+                .map(this.userPersistenceMapper::toDomain);
     }
 }
