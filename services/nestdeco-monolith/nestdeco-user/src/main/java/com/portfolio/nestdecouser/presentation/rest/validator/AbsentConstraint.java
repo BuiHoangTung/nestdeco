@@ -1,6 +1,8 @@
 package com.portfolio.nestdecouser.presentation.rest.validator;
 
+import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
+import jakarta.validation.ReportAsSingleViolation;
 import jakarta.validation.constraints.Pattern;
 
 import java.lang.annotation.ElementType;
@@ -10,7 +12,9 @@ import java.lang.annotation.Target;
 
 @Target({ElementType.FIELD})
 @Retention(RetentionPolicy.RUNTIME)
+@ReportAsSingleViolation
 @Pattern(regexp = "^(?!\\s*$).+")
+@Constraint(validatedBy = {})
 public @interface AbsentConstraint {
     String message() default "Giá trị không được để trống.";
     Class<?>[] groups() default {};

@@ -1,6 +1,7 @@
 package com.portfolio.nestdecouser.presentation.rest.v1.controller;
 
 import com.portfolio.nestdecouser.application.user.command.CreateUserCommand;
+import com.portfolio.nestdecouser.application.user.command.UpdateUserCommand;
 import com.portfolio.nestdecouser.presentation.rest.v1.dto.CreateUserRequest;
 import com.portfolio.nestdecouser.presentation.rest.v1.dto.UpdateUserRequest;
 import com.portfolio.nestdecouser.presentation.rest.v1.mapper.UserRequestMapper;
@@ -11,6 +12,8 @@ import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping(value = "/api/{version}/users", version = "v1")
@@ -31,8 +34,17 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @PatchMapping
-    public ResponseEntity<?> updateUser(@Valid @RequestBody UpdateUserRequest request) {
-        return null;
+    @PatchMapping("/{id}")
+    public ResponseEntity<?> updateUser(@PathVariable(name = "id") UUID id,
+                                        @Valid @RequestBody UpdateUserRequest request) {
+
+        UpdateUserCommand cmd = this.userRequestMapper.toUserCommand(id, request);
+
+        this.commandGateway.sendAndWait(cmd);
+
+        SuccessResponse<Void> response = SuccessResponse
+                .of("Update user successfully.", null);
+
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }

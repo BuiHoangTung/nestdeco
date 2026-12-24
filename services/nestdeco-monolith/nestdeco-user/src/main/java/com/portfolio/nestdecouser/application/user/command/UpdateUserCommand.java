@@ -9,6 +9,6 @@ public record UpdateUserCommand(
         UUID userId,
         String name,
         Gender gender,
-        LocalDate dob
-) {
-}
+        LocalDate dob,
+        String avatarKey
+) {}

@@ -5,6 +5,7 @@ import com.portfolio.nestdecouser.domain.exception.UserErrorCode;
 import com.portfolio.shared.core.dddabstraction.domain.AggregateRoot;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 public class User extends AggregateRoot<UserId> {
     private UserName name;
@@ -53,15 +54,27 @@ public class User extends AggregateRoot<UserId> {
                        Gender gender,
                        LocalDate dob,
                        String avatarKey) {
-        if(name != null) this.name = new UserName(name);
-        if(gender != null)this.gender = gender;
-        if(dob != null) this.dob = new DateOfBirth(dob);
-        if(avatarKey != null) {
-            if(avatarKey.isBlank()) {
-                throw new UserDomainException(UserErrorCode.USER_AVATAR_KEY_VALUE_REQUIRED);
-            }
-            this.avatarKey = avatarKey;
+
+        // Initiating and validating before insert value:
+        UserName newName = (name != null) ? new UserName(name) : null;
+        DateOfBirth newDob = (dob != null) ? new DateOfBirth(dob) : null;
+
+        if(this.gender != null && (gender != null && this.gender != gender)) {
+            throw new UserDomainException(UserErrorCode.USER_GENDER_ALREADY_SET);
         }
+        if(this.dob != null && (dob != null && !this.dob.equals(newDob))){
+            throw new UserDomainException(UserErrorCode.USER_DOB_ALREADY_SET);
+        }
+
+        if(avatarKey != null && avatarKey.isBlank()) {
+            throw new UserDomainException(UserErrorCode.USER_AVATAR_KEY_VALUE_REQUIRED);
+        }
+
+        // Insert:
+        if(newName != null) this.name = newName;
+        if(gender != null) this.gender = gender;
+        if(newDob != null) this.dob = newDob;
+        if(avatarKey != null) this.avatarKey = avatarKey;
     }
 
     public UserName getName() {return name;}
