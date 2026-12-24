@@ -21,7 +21,7 @@ public class SecurityConfiguration {
                     request.requestMatchers("/v3/api-docs*/**").permitAll();
 
                     // nestdeco-user
-                    request.requestMatchers("/api/*/users/**").permitAll();
+                    request.requestMatchers("/api/*/users/**").authenticated();
 
                     request.anyRequest().authenticated();
                 })

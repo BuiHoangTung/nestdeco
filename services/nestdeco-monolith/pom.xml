@@ -11,10 +11,13 @@
 
 	<!-- List all child modules here -->
     <modules>
+		<!-- Bounded-context modules -->
 		<module>nestdeco-launcher</module>
-<!--		<module>nestdeco-core</module>-->
 		<module>nestdeco-iam</module>
 		<module>nestdeco-user</module>
+
+		<!-- Contract modules -->
+		<module>user-inprocess-contract</module>
 	</modules>
 
 	<!-- Properties centralize version numbers -->

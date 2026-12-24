@@ -32,13 +32,8 @@ public class User extends AggregateRoot<UserId> {
         this.avatarKey = avatarKey;
     }
 
-    public static User create(UserId userId, UserName name, PhoneNumber phoneNumber) {
-        User user = new User(userId);
-
-        user.name = name;
-        user.phoneNumber = phoneNumber;
-
-        return user;
+    public static User create(UserId userId) {
+        return new User(userId);
     }
 
     public static User reconstitute(UserId userId,
@@ -55,7 +50,7 @@ public class User extends AggregateRoot<UserId> {
                        LocalDate dob,
                        String avatarKey) {
 
-        // Initiating and validating before insert value:
+        // Initiating and validating before inserting value:
         UserName newName = (name != null) ? new UserName(name) : null;
         DateOfBirth newDob = (dob != null) ? new DateOfBirth(dob) : null;
 

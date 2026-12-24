@@ -1,8 +1,6 @@
 package com.portfolio.nestdecouser.presentation.rest.v1.controller;
 
-import com.portfolio.nestdecouser.application.user.command.CreateUserCommand;
 import com.portfolio.nestdecouser.application.user.command.UpdateUserCommand;
-import com.portfolio.nestdecouser.presentation.rest.v1.dto.CreateUserRequest;
 import com.portfolio.nestdecouser.presentation.rest.v1.dto.UpdateUserRequest;
 import com.portfolio.nestdecouser.presentation.rest.v1.mapper.UserRequestMapper;
 import com.portfolio.shared.web.dto.SuccessResponse;
@@ -21,18 +19,6 @@ import java.util.UUID;
 public class UserController {
     private final UserRequestMapper userRequestMapper;
     private final CommandGateway commandGateway;
-
-    @PostMapping
-    public ResponseEntity<?> createUser(@Valid @RequestBody CreateUserRequest request) {
-        CreateUserCommand cmd = this.userRequestMapper.toUserCommand(request);
-
-        this.commandGateway.sendAndWait(cmd);
-
-        SuccessResponse<Void> response = SuccessResponse
-                .of("Create user successfully.", null);
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    }
 
     @PatchMapping("/{id}")
     public ResponseEntity<?> updateUser(@PathVariable(name = "id") UUID id,

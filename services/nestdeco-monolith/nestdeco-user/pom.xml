@@ -103,5 +103,12 @@
             <groupId>org.axonframework</groupId>
             <artifactId>axon-messaging</artifactId>
         </dependency>
+
+        <!-- Contract modules -->
+        <dependency>
+            <groupId>com.portfolio</groupId>
+            <artifactId>user-inprocess-contract</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 </project>

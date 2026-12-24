@@ -11,7 +11,7 @@ final class UserFixtures {
     private UserFixtures() {}
 
     static User newUser() {
-        return User.create(new UserId(), NAME, PHONE_NUMBER);
+        return User.create(new UserId());
     }
 
     static User completedUser() {
