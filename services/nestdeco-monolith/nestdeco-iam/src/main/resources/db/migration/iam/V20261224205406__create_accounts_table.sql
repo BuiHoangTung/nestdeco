@@ -1,0 +1,12 @@
+CREATE TABLE accounts(
+    id BINARY(16) PRIMARY KEY,
+    username VARCHAR(30) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    password_hash VARCHAR(60) NOT NULL,
+    is_verify BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT uq_accounts_username UNIQUE (username),
+    CONSTRAINT uq_accounts_email UNIQUE (email)
+);
