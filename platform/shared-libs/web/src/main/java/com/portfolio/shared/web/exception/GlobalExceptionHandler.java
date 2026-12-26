@@ -1,6 +1,7 @@
 package com.portfolio.shared.web.exception;
 
 import com.portfolio.shared.core.exception.BusinessErrorCode;
+import com.portfolio.shared.core.exception.BusinessException;
 import com.portfolio.shared.web.dto.BaseResponse;
 import com.portfolio.shared.web.dto.ErrorResponse;
 import lombok.extern.slf4j.Slf4j;
@@ -17,6 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletionException;
 
 @RestControllerAdvice
 @Slf4j
@@ -27,6 +29,38 @@ public class GlobalExceptionHandler {
     public GlobalExceptionHandler(TraceIdProvider traceIdProvider) {
 //        this.meterRegistry = meterRegistry;
         this.traceIdProvider = traceIdProvider;
+    }
+
+    @ExceptionHandler(CompletionException.class)
+    public ResponseEntity<BaseResponse> handleCompletionException(CompletionException ex,
+                                                                  WebRequest request) {
+        if(ex.getCause() instanceof BusinessException be) {
+            return handleBusinessException(be, request);
+        }
+
+        return handleUncaughtException(ex, request);
+    }
+
+    @ExceptionHandler({BusinessException.class})
+    public ResponseEntity<BaseResponse> handleBusinessException(BusinessException ex,
+                                                                WebRequest request) {
+        String traceId = this.traceIdProvider.getTraceId();
+
+        BusinessErrorCode errorCode = ex.getBusinessErrorCode();
+
+        log.info("Business error, code={}, traceId={}", errorCode.name(), traceId);
+
+        BaseResponse response = ErrorResponse.of(
+                errorCode.name(),
+                errorCode.getDefaultMessage(),
+                null,
+                traceId,
+                this.extractPath(request)
+        );
+
+        return ResponseEntity
+                .status(HttpErrorStatusMapper.map(errorCode.getErrorType()))
+                .body(response);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

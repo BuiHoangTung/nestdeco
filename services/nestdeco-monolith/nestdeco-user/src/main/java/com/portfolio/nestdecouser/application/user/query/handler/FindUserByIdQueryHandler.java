@@ -10,7 +10,7 @@ import org.axonframework.queryhandling.QueryHandler;
 
 @UseCase
 @AllArgsConstructor
-public class FindUserByIdQueryHandler {
+class FindUserByIdQueryHandler {
     private final UserReader userReader;
 
     @QueryHandler

@@ -19,14 +19,14 @@ public class UserReaderImpl implements UserReader {
     @Override
     public Optional<UserResult> findById(UUID userId) {
         return jdbcClient.sql("""
-                SELECT name, phone, gender, dob, avatar_key
+                SELECT name, phone_number, gender, dob, avatar_key
                 FROM users
                 WHERE id = :id
                 """)
                 .param("id", toByte(userId))
-                .query((rs, rowNum) -> new UserResult(
+                .query((rs, _) -> new UserResult(
                         rs.getString("name"),
-                        rs.getString("phone"),
+                        rs.getString("phone_number"),
                         rs.getString("gender"),
                         rs.getObject("dob", LocalDate.class),
                         rs.getString("avatar_key")
