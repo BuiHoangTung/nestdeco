@@ -16,6 +16,7 @@
 
     <dependencies>
         <!-- Inter-module dependency - version managed by parent -->
+
 <!--        <dependency>-->
 <!--            <groupId>com.portfolio</groupId>-->
 <!--            <artifactId>nestdeco-core</artifactId>-->

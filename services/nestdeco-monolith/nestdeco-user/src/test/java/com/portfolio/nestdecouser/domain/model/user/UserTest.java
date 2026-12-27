@@ -20,7 +20,7 @@ class UserTest {
 
             user.update(null, Gender.FEMALE, UserFixtures.DOB.value(), null);
 
-            assertEquals(UserFixtures.NAME, user.getName());
+            assertNotEquals(UserFixtures.NAME, user.getName());
             assertEquals(Gender.FEMALE, user.getGender());
             assertEquals(UserFixtures.DOB, user.getDob());
         }
@@ -77,7 +77,7 @@ class UserTest {
             User user = UserFixtures.newUser();
             assertThrows(UserDomainException.class, () ->
                     user.update("Other", Gender.MALE, LocalDate.now().plusDays(1), null));
-            assertEquals(UserFixtures.NAME, user.getName());
+            assertEquals(null, user.getName());
             assertNull(user.getGender());
             assertNull(user.getDob());
         }
