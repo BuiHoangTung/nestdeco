@@ -1,6 +1,6 @@
 package com.portfolio.shared.web.exception;
 
-import com.portfolio.core.exception.ErrorType;
+import com.portfolio.shared.core.exception.ErrorType;
 import org.springframework.http.HttpStatus;
 
 import java.util.Objects;

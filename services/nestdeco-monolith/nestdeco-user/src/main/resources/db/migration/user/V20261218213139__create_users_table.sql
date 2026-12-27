@@ -1,0 +1,10 @@
+CREATE TABLE users(
+    id BINARY(16) PRIMARY KEY,
+    name VARCHAR(100),
+    phone_number VARCHAR(20),
+    gender ENUM('MALE', 'FEMALE', 'OTHER'),
+    dob DATE,
+    avatar_key VARCHAR(255),
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
+);

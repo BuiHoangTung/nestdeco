@@ -11,10 +11,13 @@
 
 	<!-- List all child modules here -->
     <modules>
+		<!-- Bounded-context modules -->
 		<module>nestdeco-launcher</module>
-<!--		<module>nestdeco-core</module>-->
 		<module>nestdeco-iam</module>
 		<module>nestdeco-user</module>
+
+		<!-- Contract modules -->
+		<module>user-inprocess-contract</module>
 	</modules>
 
 	<!-- Properties centralize version numbers -->
@@ -39,6 +42,8 @@
 		<spring-cloud.version>2026.0.0</spring-cloud.version>
 
 		<shared-libs.version>1.0.0-SNAPSHOT</shared-libs.version>
+
+		<java-uuid-generator.version>5.2.0</java-uuid-generator.version>
 	</properties>
 
 	<!-- dependencyManagement controls versions without forcing inclusion -->
@@ -102,12 +107,28 @@
 				<scope>import</scope>
 			</dependency>
 
+			<!-- Shared-libs bom -->
 			<dependency>
 				<groupId>com.portfolio.shared</groupId>
 				<artifactId>shared-libs-bom</artifactId>
 				<version>${shared-libs.version}</version>
 				<type>pom</type>
 				<scope>import</scope>
+			</dependency>
+
+			<!-- Source: https://mvnrepository.com/artifact/com.fasterxml.uuid/java-uuid-generator -->
+			<dependency>
+				<groupId>com.fasterxml.uuid</groupId>
+				<artifactId>java-uuid-generator</artifactId>
+				<version>${java-uuid-generator.version}</version>
+			</dependency>
+
+			<!-- Source: https://mvnrepository.com/artifact/com.h2database/h2 -->
+			<dependency>
+				<groupId>com.h2database</groupId>
+				<artifactId>h2</artifactId>
+				<version>2.5.252</version>
+				<scope>test</scope>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
@@ -156,12 +177,21 @@
 						</excludes>
 					</configuration>
 				</plugin>
+
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-surefire-plugin</artifactId>
+					<version>3.6.1</version>
+
+					<configuration>
+						<includes>
+							<include>**/*Test.java</include>
+							<include>**/*IT.java</include>
+						</includes>
+					</configuration>
+				</plugin>
 			</plugins>
 		</pluginManagement>
-
-		<plugins>
-
-		</plugins>
 	</build>
 
 	<profiles>
