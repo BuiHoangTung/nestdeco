@@ -15,6 +15,19 @@
     <description>nestdeco-iam</description>
 
     <dependencies>
+        <!-- Internal dependency -->
+        <dependency>
+            <groupId>com.portfolio.shared</groupId>
+            <artifactId>web</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.portfolio</groupId>
+            <artifactId>user-inprocess-contract</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
         <!-- External dependency - version managed by Spring BOM -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
