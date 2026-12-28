@@ -9,7 +9,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.time.Instant;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 @Setter
@@ -54,4 +54,7 @@ public class AccountEntity {
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
+
+    @OneToMany(mappedBy = "account")
+    private Set<AccountRoleEntity> accountRoleEntities = new HashSet<>();
 }
