@@ -22,10 +22,13 @@
 	</properties>
 
 	<modules>
+		<!-- BOM module -->
 		<module>shared-libs-bom</module>
 
+		<!-- Shared lib modules -->
 		<module>core</module>
 		<module>web</module>
+		<module>cache</module>
 	</modules>
 
 	<dependencyManagement>
