@@ -1,6 +1,5 @@
 package com.portfolio.shared.cache.redis.service.impl;
 
-//import com.fasterxml.jackson.core.type.TypeReference;
 import com.portfolio.shared.cache.redis.service.RedisService;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.util.Assert;
@@ -9,6 +8,7 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.time.Duration;
 import java.util.Optional;
+import java.util.Set;
 
 public class RedisServiceImpl implements RedisService {
     private final RedisTemplate<String, Object> redisTemplate;
@@ -26,7 +26,7 @@ public class RedisServiceImpl implements RedisService {
     }
 
     @Override
-    public boolean setIfAbsent(String key, Object value, Duration ttl) {
+    public Boolean setIfAbsent(String key, Object value, Duration ttl) {
         this.validateKey(key);
 
         return this.redisTemplate.opsForValue()
@@ -35,8 +35,8 @@ public class RedisServiceImpl implements RedisService {
 
     @Override
     public <T> Optional<T> get(String key, Class<T> target) {
-        this.validateKey(key);
-        Assert.notNull(target, "Target class can not be null");
+//        this.validateKey(key);
+//        Assert.notNull(target, "Target type must not be null");
 
         Object value = this.redisTemplate.opsForValue().get(key);
 
@@ -47,22 +47,48 @@ public class RedisServiceImpl implements RedisService {
 
     @Override
     public <T> Optional<T> get(String key, TypeReference<T> target) {
+//        this.validateKey(key);
+//        Assert.notNull(target, "Target type must not be null");
+
+        Object value = this.redisTemplate.opsForValue().get(key);
+        if(value == null) return Optional.empty();
+
+        return Optional.of(MAPPER.convertValue(value, target));
+    }
+
+    @Override
+    public Long setAdd(String key, Object... values) {
         this.validateKey(key);
-        Assert.notNull(target, "Target class can not be null");
 
-
-
-        return Optional.empty();
+        return this.redisTemplate.opsForSet().add(key, values);
     }
 
     @Override
-    public boolean delete(String key) {
-        return false;
+    public Boolean setIsMember(String key, Object value) {
+        return this.redisTemplate.opsForSet().isMember(key, value);
     }
 
     @Override
-    public boolean exists(String key) {
-        return false;
+    public <T> Optional<T> setMembers(String key, TypeReference<T> target) {
+//        this.validateKey(key);
+//        Assert.notNull(target, "Target type must not be null");
+
+        Set<Object> value = this.redisTemplate.opsForSet().members(key);
+
+        if(value == null || value.isEmpty()) return Optional.empty();
+
+        return Optional.of(MAPPER.convertValue(value, target));
+    }
+
+    @Override
+    public Boolean expire(String key, Duration timeout) {
+//        this.validateKey(key);
+        return this.redisTemplate.expire(key, timeout);
+    }
+
+    @Override
+    public Boolean delete(String key) {
+        return this.redisTemplate.delete(key);
     }
 
     private void validateKey(String key) {
