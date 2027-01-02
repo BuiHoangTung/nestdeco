@@ -1,4 +1,4 @@
-package com.portfolio.order_service.controller;
+package com.portfolio.orderservice.controller;
 
 
 import org.springframework.cloud.client.ServiceInstance;
